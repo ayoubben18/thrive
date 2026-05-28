@@ -1,0 +1,23 @@
+# Git hooks managed by Lefthook.
+# Installed via `bunx lefthook install` — also runs automatically on
+# `bun install` through the package.json "prepare" script.
+
+pre-commit:
+  parallel: false
+  jobs:
+    # Lint + format only the staged files; auto-fix safe issues and re-stage them.
+    # Unfixable lint errors exit non-zero and block the commit.
+    - name: biome
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
+      run: bunx biome check --no-errors-on-unmatched --write {staged_files}
+      stage_fixed: true
+    # Typecheck affected packages. Turbo's cache makes this affected-only:
+    # changed packages re-run, unchanged ones are cache hits.
+    - name: typecheck
+      run: bunx turbo run typecheck
+
+pre-push:
+  jobs:
+    # Full-repo gate before code leaves the machine (build is left to CI).
+    - name: verify
+      run: bunx turbo run lint typecheck test

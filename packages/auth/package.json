@@ -1,0 +1,21 @@
+{
+  "name": "@thrive/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "auth:generate": "bunx @better-auth/cli@latest generate --config ./src/index.ts --output ../db/src/schema/auth.ts --y",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@thrive/db": "workspace:*",
+    "better-auth": "^1.6.11"
+  },
+  "devDependencies": {
+    "@thrive/tsconfig": "workspace:*"
+  }
+}

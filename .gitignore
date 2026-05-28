@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.output/
+build/
+*.tsbuildinfo
+
+# Turborepo
+.turbo/
+
+# Env files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Expo / Metro (added in the mobile mission)
+.expo/
+*.expo/
+
+# Logs & OS
+*.log
+.DS_Store

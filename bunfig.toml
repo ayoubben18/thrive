@@ -1,0 +1,6 @@
+# Bun configuration. See https://bun.sh/docs/runtime/bunfig
+[install]
+# Force a single hoisted node_modules. Bun defaults workspaces to "isolated"
+# (pnpm-style symlinks), which breaks Metro / React Native module resolution.
+# Expo requires a flat, hoisted layout in a monorepo.
+linker = "hoisted"

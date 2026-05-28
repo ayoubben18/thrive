@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "rtl": true,
+  "pointer": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@thrive/ui/components",
+    "utils": "@thrive/ui/lib/utils",
+    "ui": "@thrive/ui/components",
+    "lib": "@thrive/ui/lib",
+    "hooks": "@thrive/ui/hooks"
+  },
+  "iconLibrary": "lucide"
+}

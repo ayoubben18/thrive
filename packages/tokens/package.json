@@ -1,0 +1,18 @@
+{
+  "name": "@thrive/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "build:css": "bun run scripts/build-css.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@thrive/tsconfig": "workspace:*"
+  }
+}
